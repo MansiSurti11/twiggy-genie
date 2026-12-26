@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Builds
+dist/
+.next/
+out/
+build/
+
+# Environment
+.env
+.env.local
+.env*.local
+
+# Local database
+.pglite/
+*.db
+*.sqlite
+
+# Logs & OS
+*.log
+.DS_Store
+coverage/
