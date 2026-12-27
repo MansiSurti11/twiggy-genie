@@ -63,10 +63,13 @@ npm run dev
 
 ---
 
-## Get a Test Bearer Token
+## Live Deployment & Test Bearer Token
+
+- **API + MCP Server (Render)**: `https://twiggy-genie-api-xjq3.onrender.com` ([`/health`](https://twiggy-genie-api-xjq3.onrender.com/health))
+- **MCP Endpoint**: `https://twiggy-genie-api-xjq3.onrender.com/mcp`
 
 ```bash
-curl -s -X POST http://localhost:4000/api/eval/token \
+curl -s -X POST https://twiggy-genie-api-xjq3.onrender.com/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{
     "diet": "jain",
@@ -76,7 +79,7 @@ curl -s -X POST http://localhost:4000/api/eval/token \
   }'
 ```
 Response: `{ "ok": true, "token": "<JWT>", "user": { ... } }`.
-Replace `http://localhost:4000` with your live Render API URL (`$API`) when testing production.
+For local testing, replace `https://twiggy-genie-api-xjq3.onrender.com` with `http://localhost:4000`.
 
 ---
 
@@ -85,7 +88,7 @@ Replace `http://localhost:4000` with your live Render API URL (`$API`) when test
 ### MCP Inspector
 1. Start Inspector: `npx @modelcontextprotocol/inspector`
 2. Transport Type: **Streamable HTTP**
-3. URL: `http://localhost:4000/mcp` (or `$API/mcp`)
+3. URL: `https://twiggy-genie-api-xjq3.onrender.com/mcp` (or `http://localhost:4000/mcp` locally)
 4. Header: `Authorization: Bearer <TOKEN_FROM_EVAL_ENDPOINT>`
 5. Connect -> verify **8 tools** are listed: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
 
@@ -98,7 +101,7 @@ Replace `http://localhost:4000` with your live Render API URL (`$API`) when test
       "args": [
         "-y",
         "mcp-remote",
-        "https://your-api-domain.onrender.com/mcp",
+        "https://twiggy-genie-api-xjq3.onrender.com/mcp",
         "--header",
         "Authorization: Bearer YOUR_JWT_TOKEN"
       ]
@@ -149,8 +152,8 @@ npm run eval
 ## Deployment Checklist (Render + Vercel + Neon)
 
 1. **Neon PostgreSQL**: Provision DB, copy `DATABASE_URL`, run `npm run db:push --workspace=apps/api` and `npm run seed`.
-2. **Render (API — always-on Node service via `render.yaml`)**: Set `DATABASE_URL`, `JWT_SECRET`, `GEMINI_API_KEY`, `SIM_SPEED=10`, `CORS_ORIGIN=https://your-web.vercel.app`.
-3. **Vercel (Web — `apps/web`)**: Set `NEXT_PUBLIC_API_URL=https://your-api.onrender.com`.
+2. **Render (API — always-on Node service via `render.yaml`)**: `https://twiggy-genie-api-xjq3.onrender.com` — set `DATABASE_URL`, `JWT_SECRET`, `GEMINI_API_KEY`, `SIM_SPEED=10`, `SELF_MCP_URL=http://127.0.0.1:4000/mcp`, and `CORS_ORIGIN=<your-vercel-url>`.
+3. **Vercel (Web — `apps/web`)**: Set `NEXT_PUBLIC_API_URL=https://twiggy-genie-api-xjq3.onrender.com`.
 
 ## Known Limitations
 - Embedded PGlite fallback is intended for local dev/testing; production deployments should use PostgreSQL (`DATABASE_URL`) for horizontal persistence.
