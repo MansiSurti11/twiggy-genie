@@ -65,7 +65,8 @@ npm run dev
 
 ## Live Deployment & Test Bearer Token
 
-- **API + MCP Server (Render)**: `https://twiggy-genie-api-xjq3.onrender.com` ([`/health`](https://twiggy-genie-api-xjq3.onrender.com/health))
+- **Web App (Vercel)**: https://twiggy-genie-blush-rho.vercel.app
+- **API + MCP Server (Render)**: https://twiggy-genie-api-xjq3.onrender.com ([`/health`](https://twiggy-genie-api-xjq3.onrender.com/health))
 - **MCP Endpoint**: `https://twiggy-genie-api-xjq3.onrender.com/mcp`
 
 ```bash
@@ -152,8 +153,8 @@ npm run eval
 ## Deployment Checklist (Render + Vercel + Neon)
 
 1. **Neon PostgreSQL**: Provision DB, copy `DATABASE_URL`, run `npm run db:push --workspace=apps/api` and `npm run seed`.
-2. **Render (API — always-on Node service via `render.yaml`)**: `https://twiggy-genie-api-xjq3.onrender.com` — set `DATABASE_URL`, `JWT_SECRET`, `GEMINI_API_KEY`, `SIM_SPEED=10`, `SELF_MCP_URL=http://127.0.0.1:4000/mcp`, and `CORS_ORIGIN=<your-vercel-url>`.
-3. **Vercel (Web — `apps/web`)**: Set `NEXT_PUBLIC_API_URL=https://twiggy-genie-api-xjq3.onrender.com`.
+2. **Render (API — always-on Node service via `render.yaml`)**: `https://twiggy-genie-api-xjq3.onrender.com` — set `DATABASE_URL`, `JWT_SECRET`, `GEMINI_API_KEY`, `SIM_SPEED=10`, `SELF_MCP_URL=http://127.0.0.1:4000/mcp`, and `CORS_ORIGIN=https://twiggy-genie-blush-rho.vercel.app`.
+3. **Vercel (Web — `apps/web`)**: `https://twiggy-genie-blush-rho.vercel.app` — set `NEXT_PUBLIC_API_URL=https://twiggy-genie-api-xjq3.onrender.com`.
 
 ## Known Limitations
 - Embedded PGlite fallback is intended for local dev/testing; production deployments should use PostgreSQL (`DATABASE_URL`) for horizontal persistence.
