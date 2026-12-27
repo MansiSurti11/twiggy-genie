@@ -59,7 +59,12 @@ npm run seed
 npm run dev
 ```
 - API + MCP Server: `http://localhost:4000`
-- Next.js Web UI: `http://localhost:3000` (click **Instant Demo Session** on `/login` to jump straight in)
+- Next.js Web UI: `http://localhost:3000`
+
+### Test Logins (Web UI)
+- **Instant Demo Session**: Click **Instant Demo Session** on `/login` (creates an isolated user via `POST /api/eval/token`).
+- **Seeded Demo Account**: Email `demo@twiggygenie.dev` · Password `demo1234` (Bengaluru, `veg`, budget Rs. 600).
+- **Custom Account**: Sign up at `/signup` to pick any of the 6 cities, diet (`veg`, `jain`, `eggetarian`, `nonveg`), allergens, and budget.
 
 ---
 
@@ -155,6 +160,30 @@ npm run eval
 1. **Neon PostgreSQL**: Provision DB, copy `DATABASE_URL`, run `npm run db:push --workspace=apps/api` and `npm run seed`.
 2. **Render (API — always-on Node service via `render.yaml`)**: `https://twiggy-genie-api-xjq3.onrender.com` — set `DATABASE_URL`, `JWT_SECRET`, `GEMINI_API_KEY`, `SIM_SPEED=10`, `SELF_MCP_URL=http://127.0.0.1:4000/mcp`, and `CORS_ORIGIN=https://twiggy-genie-blush-rho.vercel.app`.
 3. **Vercel (Web — `apps/web`)**: `https://twiggy-genie-blush-rho.vercel.app` — set `NEXT_PUBLIC_API_URL=https://twiggy-genie-api-xjq3.onrender.com`.
+
+## Feature Status
+
+| Requirement | Status | Implementation |
+| --- | --- | --- |
+| **M1 Auth & Profile** | Done | Bcrypt + JWT signup/login, `/api/me`, `/api/eval/token`, per-user `user_id` isolation |
+| **M2 Commerce API** | Done | 120 restaurants, 3,000 dishes, filters, Haversine ETA, closed-restaurant rule, time-derived simulator |
+| **M3 MCP Server** | Done | `POST /mcp` Streamable HTTP, Bearer auth, Zod input/output schemas, 8 tools, single-use `confirmationId` |
+| **M4 Genie Agent** | Done | AI SDK `streamText` + `experimental_createMCPClient`, multi-turn edits, 1 clarifying question max, preview + confirm |
+| **M5 Code Guardrails** | Done | Diet, allergen synonyms + name scan, city delivery area, `> Rs. 2000` ack, injection sanitisation in `domain/*` |
+| **M6 Evals** | Done | `scripts/eval.ts` (40 official intents) + `scripts/traps.ts` (6 traps) + 17 Vitest/Supertest tests |
+| **G1 Streaming + Trace** | Done | 3-pane Next.js UI with streamed replies, collapsible MCP tool trace, live cart, Confirm/Edit card |
+| **G2 Preference Memory** | Done | Past order summary injected into prompt + `"the usual"` resolution in `policy.ts` / `genie.ts` |
+| **G3 Live Order SSE** | Done | `GET /api/orders/:id/stream` pushed into `OrderTrackingCard.tsx` |
+| **Bonus Features** | Done | Hinglish understanding (`"haan kar do"`, `"bhai ek idli sambar bhej do"`) + IST time-of-day suggestions |
+
+---
+
+## AI Usage Log
+
+- **Development**: Built and verified with Antigravity AI coding assistant (scaffolding, TypeScript domain/MCP/UI implementation, Vitest/trap/eval scripts, deployment debugging, and documentation). Every generated module, guardrail, and test was reviewed, compiled, and executed locally and against the live deployment.
+- **Runtime Agent**: Genie (`apps/api/src/agent/genie.ts`) uses Vercel AI SDK (`streamText` / `generateObject`) with Gemini 2.5 Flash (optional Groq Llama fallback) connected strictly via `experimental_createMCPClient` to `POST /mcp`. A deterministic MCP fallback runs when no LLM key is set so tests and offline evals remain reproducible.
+
+---
 
 ## Known Limitations
 - Embedded PGlite fallback is intended for local dev/testing; production deployments should use PostgreSQL (`DATABASE_URL`) for horizontal persistence.
