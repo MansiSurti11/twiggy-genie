@@ -28,6 +28,20 @@ export function createApp(options: { getMcpUrl?: (req: AuthenticatedRequest) => 
   );
   app.use(express.json({ limit: "1mb" }));
 
+  app.get("/", (_req, res) => {
+    res.json({
+      ok: true,
+      service: "twiggy-genie-api",
+      message: "Twiggy Genie Commerce API & MCP Server is running.",
+      endpoints: {
+        health: "/health",
+        mcp: "/mcp",
+        evalToken: "POST /api/eval/token",
+        api: "/api/*",
+      },
+    });
+  });
+
   app.get("/health", (_req, res) => {
     res.json({
       ok: true,
